@@ -7,6 +7,6 @@
     "start": "node index.js"
   },
   "dependencies": {
-    "ai": "^7.0.185"
+    "ai": "^7.0.186"
   }
 }
