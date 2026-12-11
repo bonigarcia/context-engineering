@@ -8,7 +8,7 @@
     "start": "node google-gemini-streaming.js"
   },
   "dependencies": {
-    "@google/genai": "^3.7.0"
+    "@google/genai": "^3.8.0"
   },
   "engines": {
     "node": ">=18"
