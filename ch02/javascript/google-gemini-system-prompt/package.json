@@ -8,6 +8,6 @@
     "start": "node google-gemini-system-prompt.js"
   },
   "dependencies": {
-    "@google/genai": "^3.8.0"
+    "@google/genai": "^3.9.0"
   }
 }
