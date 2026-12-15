@@ -8,6 +8,6 @@
     "start": "node few-shot-ticket-normalizer.js"
   },
   "dependencies": {
-    "openai": "^7.72.0"
+    "openai": "^7.74.0"
   }
 }
