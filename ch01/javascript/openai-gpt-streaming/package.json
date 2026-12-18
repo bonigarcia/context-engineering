@@ -8,7 +8,7 @@
     "start": "node openai-gpt-streaming.js"
   },
   "dependencies": {
-    "openai": "^7.74.0"
+    "openai": "^7.74.1"
   },
   "engines": {
     "node": ">=18"
