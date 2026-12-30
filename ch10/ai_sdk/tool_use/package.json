@@ -7,7 +7,7 @@
     "start": "node index.js"
   },
   "dependencies": {
-    "ai": "^7.1.20",
+    "ai": "^7.1.21",
     "zod": "^4.6.7"
   }
 }
