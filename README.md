@@ -235,4 +235,4 @@ If you think something should be improved or want to contribute to this repo, pl
 
 ## About
 
-context-engineering (Copyright &copy; 2025-2026) is an open-source project created and maintained by [Boni Garcia](https://bonigarcia.dev/), licensed under the terms of [Apache 2.0 License](https://www.apache.org/licenses/LICENSE-2.0).
+context-engineering (Copyright &copy; 2025-2027) is an open-source project created and maintained by [Boni Garcia](https://bonigarcia.dev/), licensed under the terms of [Apache 2.0 License](https://www.apache.org/licenses/LICENSE-2.0).
