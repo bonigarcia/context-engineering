@@ -1,4 +1,6 @@
 [![Build Status](https://github.com/bonigarcia/context-engineering/actions/workflows/build.yml/badge.svg)](https://github.com/bonigarcia/context-engineering/actions/workflows/build.yml)
+[![License badge](https://img.shields.io/badge/license-Apache2-green.svg)](https://www.apache.org/licenses/LICENSE-2.0)
+[![X](https://img.shields.io/badge/follow-@boni__gg-black?logo=x)](https://x.com/boni_gg)
 
 # Context Engineering ![](https://bonigarcia.dev/img/context-engineering.png)
 
