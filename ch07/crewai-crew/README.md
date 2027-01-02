@@ -12,7 +12,7 @@ CrewAI allows you to define specialized agents with distinct roles, goals, and b
 
 ## Prerequisites
 
-- Python 3.13+
+- Python 3.12+
 - OpenAI API Key (configured via `OPENAI_API_KEY` environment variable)
 
 ## Steps for running this example
