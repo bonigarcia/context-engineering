@@ -1,4 +1,6 @@
 [![Build Status](https://github.com/bonigarcia/context-engineering/actions/workflows/build.yml/badge.svg)](https://github.com/bonigarcia/context-engineering/actions/workflows/build.yml)
+[![badge-jdk](https://img.shields.io/badge/jdk-25-green.svg)](https://www.oracle.com/java/technologies/downloads/)
+[![badge-python](https://img.shields.io/badge/python-3.12-green.svg)](https://www.python.org/downloads/)
 [![License badge](https://img.shields.io/badge/license-Apache2-green.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 [![X](https://img.shields.io/badge/follow-@boni__gg-black?logo=x)](https://x.com/boni_gg)
 
@@ -38,6 +40,8 @@ Each chapter of this book begins by explaining the underlying principles and pat
 ## Examples
 
 This repository organizes examples by chapter to help you explore context engineering concepts in practice.
+
+The recommended versions to run the examples are JDK 25 and Python 3.12. Most of the Java examples only need JDK 21 (the exception is the [Micronaut MCP server](./ch04/java/mcp_server/mcp-micronaut), which requires JDK 25), and most of the Python examples also support other recent versions.
 
 #### Chapter 1. Introduction to context engineering
 This chapter provides the foundations for interacting with different model providers:
