@@ -9,7 +9,7 @@ This folder contains a Micronaut implementation of a basic [Model Context Protoc
 
 ## Prerequisites
 
-- [Java](https://www.oracle.com/java/technologies/downloads/) 21+
+- [Java](https://www.oracle.com/java/technologies/downloads/) 25+
 - [Maven](https://maven.apache.org/) 3.9+
 - A local browser (e.g., [Chrome](https://www.google.com/chrome/), [Firefox](https://www.firefox.com/))
 - [Node.js](https://nodejs.org/) (only for debugging with the [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector))

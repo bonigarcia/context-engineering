@@ -11,7 +11,7 @@ repositories {
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(25)
     }
 }
 
@@ -20,7 +20,7 @@ application {
 }
 
 micronaut {
-    version = '4.10.11'
+    version = '5.2.11'
 }
 
 dependencies {

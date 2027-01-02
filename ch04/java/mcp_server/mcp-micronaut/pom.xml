@@ -15,7 +15,8 @@
     </parent>
 
     <properties>
-        <java.version>21</java.version>
+        <jdk.version>25</jdk.version>
+        <release.version>25</release.version>
         <exec.mainClass>io.github.bonigarcia.ce.McpSeleniumServer</exec.mainClass>
     </properties>
 
