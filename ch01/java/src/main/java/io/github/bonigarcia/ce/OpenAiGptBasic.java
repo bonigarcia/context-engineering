@@ -61,19 +61,20 @@ public class OpenAiGptBasic implements AutoCloseable {
 
         // Log some details about the response
         ResponseUsage usage = response.usage().get();
-        System.out.println("\tModel: " + response.model().chat().get());
+        System.out.println("\tModel: " + response.modelOrThrow().chat().get());
         System.out.printf("\tLatency: %.3f seconds%n", latency);
-        System.out.println("\tInput tokens: " + usage.inputTokens());
-        System.out.println("\tOutput tokens: " + usage.outputTokens());
+        System.out.println("\tInput tokens: " + usage.inputTokensOrThrow());
+        System.out.println("\tOutput tokens: " + usage.outputTokensOrThrow());
         System.out.println("\tReasoning tokens: "
-                + usage.outputTokensDetails().reasoningTokens());
-        System.out.println("\tTotal tokens: " + usage.totalTokens());
+                + usage.outputTokensDetailsOrThrow()
+                        .reasoningTokensOrThrow());
+        System.out.println("\tTotal tokens: " + usage.totalTokensOrThrow());
 
-        return response.output().stream()
+        return response.outputOrThrow().stream()
                 .filter(item -> item.message().isPresent())
-                .flatMap(item -> item.message().get().content().stream())
+                .flatMap(item -> item.message().get().contentOrThrow().stream())
                 .filter(content -> content.outputText().isPresent())
-                .map(content -> content.outputText().get().text())
+                .map(content -> content.outputText().get().textOrThrow())
                 .collect(Collectors.joining());
     }
 

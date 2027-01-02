@@ -165,7 +165,7 @@ public class WorkflowStateHandoff {
         builder.addSystemMessage(instructions);
         builder.addUserMessage(prompt);
         ChatCompletion completion = client.chat().completions().create(builder.build());
-        String raw = completion.choices().get(0).message().content().orElse("{}");
+        String raw = completion.choicesOrThrow().get(0).messageOrThrow().content().orElse("{}");
         try {
             return MAPPER.readTree(sanitizeJson(raw));
         } catch (JsonProcessingException e) {

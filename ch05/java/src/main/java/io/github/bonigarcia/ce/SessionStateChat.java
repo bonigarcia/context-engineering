@@ -164,7 +164,7 @@ public class SessionStateChat {
             }
         }
         ChatCompletion completion = client.chat().completions().create(builder.build());
-        return completion.choices().get(0).message().content().orElse("");
+        return completion.choicesOrThrow().get(0).messageOrThrow().content().orElse("");
     }
 
     void run() throws IOException {

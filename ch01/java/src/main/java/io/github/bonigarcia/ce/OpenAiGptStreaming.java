@@ -64,9 +64,9 @@ public class OpenAiGptStreaming implements AutoCloseable {
                             firstToken[0] = (System.nanoTime() - start)
                                     / 1_000_000_000.0;
                         }
-                        System.out.print(event.delta());
+                        System.out.print(event.deltaOrThrow());
                         System.out.flush();
-                        answer.append(event.delta());
+                        answer.append(event.deltaOrThrow());
                     });
         }
         double latency = (System.nanoTime() - start) / 1_000_000_000.0;
@@ -76,12 +76,12 @@ public class OpenAiGptStreaming implements AutoCloseable {
         ResponseUsage usage = response.usage().get();
         double ttft = firstToken[0] < 0 ? latency : firstToken[0];
 
-        System.out.println("\tModel: " + response.model().chat().get());
+        System.out.println("\tModel: " + response.modelOrThrow().chat().get());
         System.out.printf("\tTime to first token: %.3f seconds%n", ttft);
         System.out.printf("\tLatency: %.3f seconds%n", latency);
-        System.out.println("\tInput tokens: " + usage.inputTokens());
-        System.out.println("\tOutput tokens: " + usage.outputTokens());
-        System.out.println("\tTotal tokens: " + usage.totalTokens());
+        System.out.println("\tInput tokens: " + usage.inputTokensOrThrow());
+        System.out.println("\tOutput tokens: " + usage.outputTokensOrThrow());
+        System.out.println("\tTotal tokens: " + usage.totalTokensOrThrow());
 
         return answer.toString().trim();
     }

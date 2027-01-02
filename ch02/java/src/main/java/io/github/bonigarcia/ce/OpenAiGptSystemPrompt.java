@@ -43,7 +43,8 @@ public class OpenAiGptSystemPrompt implements AutoCloseable {
         instructions.ifPresent(builder::addSystemMessage);
         ChatCompletion chatCompletion = client.chat().completions()
                 .create(builder.build());
-        return chatCompletion.choices().get(0).message().content().get();
+        return chatCompletion.choicesOrThrow().get(0).messageOrThrow()
+                .contentOrThrow();
     }
 
     @Override

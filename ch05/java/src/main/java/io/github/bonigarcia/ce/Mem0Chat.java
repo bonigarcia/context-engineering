@@ -228,7 +228,7 @@ public class Mem0Chat {
             }
         }
         ChatCompletion completion = openAiClient.chat().completions().create(builder.build());
-        return completion.choices().get(0).message().content().orElse("").trim();
+        return completion.choicesOrThrow().get(0).messageOrThrow().content().orElse("").trim();
     }
 
     void run() throws IOException, InterruptedException {

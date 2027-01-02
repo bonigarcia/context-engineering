@@ -82,15 +82,15 @@ public final class FunctionCalling {
                 .addTool(GetWeather.class)
                 .input(ResponseCreateParams.Input.ofResponse(inputs));
 
-        client.responses().create(createParamsBuilder.build()).output().forEach(item -> {
+        client.responses().create(createParamsBuilder.build()).outputOrThrow().forEach(item -> {
             if (item.isFunctionCall()) {
                 ResponseFunctionToolCall functionCall = item.asFunctionCall();
-                System.out.printf("\tTool requested: %s(%s)%n", functionCall.name(), functionCall.arguments());
+                System.out.printf("\tTool requested: %s(%s)%n", functionCall.nameOrThrow(), functionCall.argumentsOrThrow());
 
                 inputs.add(ResponseInputItem.ofFunctionCall(functionCall));
                 inputs.add(ResponseInputItem.ofFunctionCallOutput(ResponseInputItem.FunctionCallOutput
                         .builder()
-                        .callId(functionCall.callId())
+                        .callId(functionCall.callIdOrThrow())
                         .outputAsJson(callFunction(functionCall))
                         .build()));
             }
@@ -98,19 +98,19 @@ public final class FunctionCalling {
 
         createParamsBuilder.input(ResponseCreateParams.Input.ofResponse(inputs));
 
-        String answer = client.responses().create(createParamsBuilder.build()).output().stream()
+        String answer = client.responses().create(createParamsBuilder.build()).outputOrThrow().stream()
                 .flatMap(item -> item.message().stream())
-                .flatMap(message -> message.content().stream())
+                .flatMap(message -> message.contentOrThrow().stream())
                 .flatMap(content -> content.outputText().stream())
-                .map(outputText -> outputText.text())
+                .map(outputText -> outputText.textOrThrow())
                 .collect(Collectors.joining());
 
         System.out.println("Assistant: " + answer);
     }
 
     private static Map<String, Object> callFunction(ResponseFunctionToolCall function) {
-        if (!function.name().equals("GetWeather")) {
-            throw new IllegalArgumentException("Unknown function: " + function.name());
+        if (!function.nameOrThrow().equals("GetWeather")) {
+            throw new IllegalArgumentException("Unknown function: " + function.nameOrThrow());
         }
 
         return function.arguments(GetWeather.class).execute();
