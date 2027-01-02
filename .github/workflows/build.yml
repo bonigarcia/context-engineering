@@ -1,0 +1,56 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.tool }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: [maven, gradle, npm, python]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          # The merge commit of a pull request and its parents
+          fetch-depth: 2
+
+      - name: Set up Java
+        if: matrix.tool == 'maven' || matrix.tool == 'gradle'
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          # The last one is the default. Micronaut requires Java 25
+          java-version: |
+            21
+            25
+          cache: ${{ matrix.tool }}
+
+      - name: Set up Node.js
+        if: matrix.tool == 'npm'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Set up Python
+        if: matrix.tool == 'python'
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Compile examples
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
+        run: .github/scripts/build-examples.sh ${{ matrix.tool }} $BASE
